@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Landing Page - Task 01</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for Inter font and custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#007bff',
+                        'dark-bg': '#1f2937', // Dark gray/blue background
+                        'light-text': '#f3f4f6',
+                        'scrolled-bg': '#ffffff', // White background when scrolled
+                        'scrolled-text': '#1f2937', // Dark text when scrolled
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base styles for smooth transition */
+        #main-nav {
+            /* Ensures smooth transition for color changes */
+            transition: background-color 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+        }
+
+        /* Initial state: Transparent background, fixed position */
+        .initial-style {
+            background-color: transparent;
+            color: white; /* Text color for dark background */
+        }
+
+        /* Scrolled state: Solid background, shadow, dark text */
+        .scrolled-style {
+            background-color: var(--tw-colors-scrolled-bg); /* Use Tailwind defined color */
+            color: var(--tw-colors-scrolled-text);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Custom styles for the intro section to ensure scrollability */
+        #hero-section {
+            height: 100vh; /* Full viewport height */
+            padding-top: 8rem; /* Space for the fixed nav */
+        }
+        
+        /* Ensure the body has enough content to scroll */
+        body {
+            background-color: #1f2937;
+            font-family: 'Inter', sans-serif;
+            color: #f3f4f6;
+        }
+
+        /* Ensure links inherit the current color */
+        #main-nav a {
+            transition: color 0.2s ease-in-out;
+            color: inherit; /* Default color inherits from nav */
+        }
+
+        /* Specific hover effect (Task Requirement) */
+        .nav-link:hover {
+            color: #007bff; /* Primary blue color on hover */
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    
+    <!-- 1. FIXED NAVIGATION MENU -->
+    <nav id="main-nav" class="initial-style fixed top-0 w-full z-50 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold transition-colors duration-400 ease-in-out" id="logo">SkillCraft</h1>
+            
+            <!-- Desktop/Tablet Menu -->
+            <ul class="hidden md:flex space-x-6 text-lg font-medium">
+                <li><a href="#hero" class="nav-link p-2 rounded-lg">Home</a></li>
+                <li><a href="#features" class="nav-link p-2 rounded-lg">Features</a></li>
+                <li><a href="#services" class="nav-link p-2 rounded-lg">Services</a></li>
+                <li><a href="#contact" class="nav-link p-2 rounded-lg">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-button" class="md:hidden p-2 rounded-lg focus:outline-none transition-colors duration-400 ease-in-out">
+                <!-- Hamburger Icon (Lucide-react inspired SVG) -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                    <line x1="4" x2="20" y1="12" y2="12"></line>
+                    <line x1="4" x2="20" y1="6" y2="6"></line>
+                    <line x1="4" x2="20" y1="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 bg-gray-700/90 rounded-lg shadow-lg py-2">
+            <a href="#hero" class="block py-2 px-4 text-white nav-link hover:bg-gray-600/90 rounded-t-lg">Home</a>
+            <a href="#features" class="block py-2 px-4 text-white nav-link hover:bg-gray-600/90">Features</a>
+            <a href="#services" class="block py-2 px-4 text-white nav-link hover:bg-gray-600/90">Services</a>
+            <a href="#contact" class="block py-2 px-4 text-white nav-link hover:bg-gray-600/90 rounded-b-lg">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Content Sections to Enable Scrolling -->
+
+    <!-- HERO SECTION (Provides initial dark background look) -->
+    <section id="hero" class="bg-dark-bg min-h-screen flex items-center justify-center p-8">
+        <div class="text-center max-w-4xl">
+            <h2 class="text-5xl md:text-7xl font-extrabold text-light-text mb-6">Responsive Excellence</h2>
+            <p class="text-xl md:text-2xl text-gray-400 mb-10">
+                This is the initial view. Start scrolling down to see the navigation bar seamlessly change its style and background color as required by Task 01.
+            </p>
+            <a href="#features" class="bg-primary text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-blue-600 transition duration-300 shadow-xl">
+                Explore Features
+            </a>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION (Longer section to force scrolling) -->
+    <section id="features" class="min-h-screen bg-gray-100 p-8 md:p-16 text-scrolled-text">
+        <div class="container mx-auto">
+            <h3 class="text-4xl font-bold mb-12 text-center text-gray-800">Key Features</h3>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300">
+                    <div class="text-primary mb-4 text-3xl font-extrabold">01</div>
+                    <h4 class="text-xl font-semibold mb-3">Adaptive Design</h4>
+                    <p class="text-gray-600">The entire layout adjusts fluidly to mobile, tablet, and desktop viewport sizes, ensuring a perfect user experience everywhere.</p>
+                </div>
+                <!-- Feature Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300">
+                    <div class="text-primary mb-4 text-3xl font-extrabold">02</div>
+                    <h4 class="text-xl font-semibold mb-3">Fixed Navigation</h4>
+                    <p class="text-gray-600">The interactive menu remains locked at the top of the screen, providing constant access to essential links.</p>
+                </div>
+                <!-- Feature Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300">
+                    <div class="text-primary mb-4 text-3xl font-extrabold">03</div>
+                    <h4 class="text-xl font-semibold mb-3">Scroll & Hover Effects</h4>
+                    <p class="text-gray-600">Dynamic styling changes upon scrolling and clear visual feedback on hover for all navigation items.</p>
+                </div>
+            </div>
+            
+            <!-- Spacer content to ensure max scroll -->
+            <div class="mt-20">
+                <p class="text-center text-gray-500 italic">Scroll down more to test the fixed position functionality...</p>
+                <div class="h-[50vh] flex items-center justify-center">
+                    <p class="text-3xl text-gray-400">Section Padding</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="min-h-[50vh] bg-dark-bg p-8 md:p-16 text-light-text">
+        <div class="container mx-auto text-center">
+            <h3 class="text-4xl font-bold mb-8">Our Services</h3>
+            <p class="text-gray-400 max-w-2xl mx-auto">Providing high-quality solutions for modern web development.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="min-h-[50vh] bg-gray-200 p-8 md:p-16 text-scrolled-text">
+        <div class="container mx-auto text-center">
+            <h3 class="text-4xl font-bold mb-8">Get In Touch</h3>
+            <p class="text-gray-600 max-w-2xl mx-auto">We look forward to hearing about your project goals.</p>
+        </div>
+    </section>
+
+    <script>
+        // File: nav.js (All JS combined here for single file mandate)
+
+        const nav = document.getElementById('main-nav');
+        const logo = document.getElementById('logo');
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        // --- Core Scroll Function: Changes style based on scroll position ---
+        function handleScroll() {
+            // Check if the vertical scroll position is greater than 100 pixels
+            if (window.scrollY > 100) {
+                // Apply 'scrolled' style: solid background, dark text, shadow
+                nav.classList.remove('initial-style');
+                nav.classList.add('scrolled-style');
+                logo.classList.remove('text-light-text');
+                logo.classList.add('text-scrolled-text');
+            } else {
+                // Apply 'initial' style: transparent background, light text
+                nav.classList.remove('scrolled-style');
+                nav.classList.add('initial-style');
+                logo.classList.remove('text-scrolled-text');
+                logo.classList.add('text-light-text');
+            }
+        }
+
+        // --- Mobile Menu Toggle Function ---
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // --- Event Listeners ---
+        
+        // 1. Scroll Effect (Task Requirement)
+        window.addEventListener('scroll', handleScroll);
+
+        // 2. Mobile Menu Interactivity
+        menuButton.addEventListener('click', toggleMobileMenu);
+
+        // 3. Close mobile menu when a link is clicked (UX improvement)
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Initialize the scroll state on page load
+        handleScroll(); 
+    </script>
+</body>
+</html>
